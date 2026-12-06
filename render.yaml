@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: taskforge-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SECRET_KEY
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: auto
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taskforge-db
+          property: connectionString
+
+  - type: web
+    name: taskforge-frontend
+    runtime: docker
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: https://taskforge-backend.onrender.com
+
+databases:
+  - name: taskforge-db
+    plan: free
+    databaseName: taskforge
+    user: taskforge
