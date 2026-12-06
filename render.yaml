@@ -18,9 +18,7 @@ services:
       - key: CORS_ORIGINS
         value: "*"
       - key: DATABASE_URL
-        fromDatabase:
-          name: taskforge-db
-          property: connectionString
+        value: sqlite:///./taskforge.db
 
   - type: web
     name: taskforge-frontend
@@ -31,9 +29,3 @@ services:
     envVars:
       - key: NEXT_PUBLIC_API_BASE_URL
         value: https://taskforge-backend.onrender.com
-
-databases:
-  - name: taskforge-db
-    plan: free
-    databaseName: taskforge
-    user: taskforge
